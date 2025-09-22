@@ -1,0 +1,475 @@
+/* Elementos generales */
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+hr {
+    margin: 0;
+}
+
+div > h1 {
+    margin-bottom: 3rem;
+    font-family: PoppinsMedium;
+    text-transform: uppercase;
+    font-size: 2.3rem;
+}
+
+/* Fonts */
+
+@font-face {
+    font-family: Saira;
+    src: url("../src/fonts/SairaExtraCondensedBold.ttf");
+}
+
+@font-face {
+    font-family: PoppinsBlack;
+    src: url("../src/fonts/PoppinsBlack.ttf");
+}
+
+@font-face {
+    font-family: PoppinsMedium;
+    src: url("../src/fonts/PoppinsMedium.ttf");
+}
+
+/* Toast notification */
+
+#toast {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: rgb(17, 160, 255);
+    color: #fff;
+    text-align: center;
+    border-radius: 8px;
+    padding: 12px;
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    font-family: PoppinsMedium, sans-serif;
+    font-size: 0.95rem;
+    opacity: 0;
+    transition: opacity 0.5s, bottom 0.5s;
+}
+
+#toast.show {
+    visibility: visible;
+    opacity: 1;
+    bottom: 50px;
+}
+
+/* lateral Menu */
+
+.lateralMenu {
+    background-color: rgb(17, 160, 255);
+    height: 100vh;
+    margin: 0;
+    display: block;
+    text-align: center;
+    position: fixed;
+    width: 20rem;
+    align-content: center;
+}
+
+.lateralMenu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: white;
+    font-size: 18px;
+    font-family: PoppinsMedium;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+.lateralMenu ul li:not(:last-child) {
+    margin-bottom: 15px;
+}
+
+/* Content */
+
+div.content {
+    flex: 1;
+    margin-left: 20rem
+}
+
+div.content > div {
+    min-height: 100vh;
+    height: auto;
+    align-content: center;
+    box-sizing: border-box;
+    padding-top: 5rem;
+    padding-right: 4rem;
+    padding-bottom: 3rem;
+    padding-left: 4rem;
+    background-color: rgb(227, 246, 247);
+}
+
+/* > AboutMe */
+
+#sobremi > #name {
+    font-size: 90px;
+    text-transform: uppercase;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    font-family: Saira;
+    color: rgb(87, 87, 87);
+}
+
+#name > span {
+    color: rgb(17, 160, 255);
+}
+
+#sobremi > #description {
+    font-size: 22px;
+    color: rgb(92, 92, 92);
+    padding-right: 25%;
+    
+}
+
+#sobremi > p {
+    align-content: center;
+}
+
+#sobremi > .social-icons {
+    padding-top: 1.5rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 2rem;
+}
+
+.icon-circle.mail {
+    cursor: pointer;
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    background-color: rgb(17, 160, 255);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s, transform 0.3s;
+    cursor: pointer;
+}
+
+.icon-circle i {
+    font-size: 1.9rem;
+    transition: color 0.3s;
+}
+
+.icon-circle.github i {
+    color: white;
+}
+.icon-circle.linkedin i {
+    color: white;
+}
+.icon-circle.mail i {
+    color: white;
+}
+
+.icon-circle:hover {
+    transform: scale(1.1);
+}
+
+/* > Titulos */
+
+div.title {
+    padding: 0.8rem 1.2rem;
+    background: #fff;
+    border-radius: 6px;
+    max-width: 70rem;
+}
+
+div.title:not(:last-child) {
+    margin-bottom: 18px;
+}
+
+.title-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.4rem;
+}
+
+.title-header.no-note {
+    margin-bottom: 0rem;
+}
+
+.title-name {
+    font-family: Saira, sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #222;
+}
+
+.date {
+    font-size: 0.9rem;
+    font-family: PoppinsMedium, sans-serif;
+    color: #666;
+}
+
+.title-footer {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.95rem;
+    align-items: center;
+}
+
+.grade {
+    font-weight: 500;
+    color: #333;
+    font-size: 1rem;
+    font-family: PoppinsMedium, sans-serif;
+}
+
+.badge {
+    background: rgb(17, 160, 255);
+    color: #fff;
+    font-size: 0.8rem;
+    font-family: PoppinsMedium, sans-serif;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+
+/* > Habilidades */
+
+.prog-icons i {
+    font-size: 3.2rem;
+    color: gray;
+}
+
+.prog-icons i:not(:last-child) {
+    margin-right: 1rem;
+}
+
+#habilidades h2 {
+    text-transform: uppercase;
+    font-family: PoppinsMedium, sans-serif;
+    color: rgb(73, 73, 73);
+}
+
+.devicon-java-plain:hover { color: red; }
+.devicon-kotlin-plain:hover { color: #B125EA; }
+.devicon-react-original:hover { color: #61DBFB; }
+.devicon-csharp-plain:hover { color: #68217A; }
+.devicon-javascript-plain:hover { color: #F0DB4F; }
+.devicon-css3-plain:hover { color: #264DE4; }
+.devicon-html5-plain:hover { color: #E44D26; }
+.devicon-git-plain:hover { color: #F1502F; }
+.devicon-azuresqldatabase-plain:hover { color: rgb(38, 87, 177); }
+.devicon-godot-plain:hover { color: #478CBF; }
+
+/* > Experiencia */
+
+div.experience {
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 0.8rem 1.2rem;
+    background: #fff;
+    border-radius: 6px;
+    max-width: 70rem;
+}
+
+div.experience:not(:last-child) {
+    margin-bottom: 18px;
+}
+
+.experience-logo {
+    display: flex;
+    align-items: center;
+    justify-items: center;
+}
+
+.experience-logo img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.experience-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.experience-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.4rem;
+}
+
+.experience-name {
+    font-family: Saira, sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #222;
+}
+
+.date {
+    font-size: 0.9rem;
+    font-family: PoppinsMedium, sans-serif;
+    color: #666;
+}
+
+.experience-footer {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.95rem;
+    align-items: center;
+}
+
+.grade {
+    font-weight: 500;
+    color: #333;
+    font-size: 1rem;
+    font-family: PoppinsMedium, sans-serif;
+}
+
+/* > Proyectos */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.project-card {
+    display: flex;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+.project-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 150px;
+}
+
+.project-image img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.project-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+  gap: 0.3rem;
+}
+
+.project-info {
+    flex: 2;
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.project-header h2 {
+    margin: 0 0 0.5rem 0;
+    font-family: Saira, sans-serif;
+    color: #222;
+}
+
+.project-info p {
+    flex: 1;
+    color: #555;
+    font-size: 1rem;
+}
+
+.project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.tech-icons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tech-icons i {
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.project-link {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background-color: rgb(17, 160, 255);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-family: PoppinsMedium, sans-serif;
+    transition: background-color 0.3s;
+}
+
+.project-link:hover {
+    background-color: rgb(10, 120, 200);
+}
+
+/* Responsive > Projects */
+@media (max-width: 1470px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        flex-direction: column;
+    }
+
+    .project-image img {
+        height: 0px;
+    }
+}
+
+
+/* Responsive general */
+
+@media (max-width: 900px) {
+    .lateralMenu {
+        display: none;
+    }
+
+    .content {
+        margin-left: 0rem !important;
+    }
+    
+}
