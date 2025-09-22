@@ -1,5 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+    /* Calculate years */
+
     const years = getYears()
 
     if (years < 19 || years > 70) {
@@ -10,6 +12,18 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
         document.getElementById("years").textContent = getYears()
     }
+
+    /* Scroll to sections */
+
+    document.querySelectorAll('.scroll-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault()
+            const target = document.querySelector(this.getAttribute('href'));
+            target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    /* Contact */
 
     const mailBtn = document.querySelector(".icon-circle.mail")
     const toast = document.getElementById("toast")
