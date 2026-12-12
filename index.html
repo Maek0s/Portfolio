@@ -2,252 +2,489 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Marcos Zahonero · Desarrollador Kotlin, Jetpack Compose y C#</title>
+    <meta name="description" content="Portfolio de Marcos Zahonero, desarrollador especializado en Kotlin y Jetpack Compose, con experiencia en aplicaciones y APIs REST en C#.">
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Marcos Zahonero · Desarrollador Kotlin, Jetpack Compose y C#">
+    <meta property="og:description" content="Desarrollador especializado en Kotlin y Jetpack Compose, con experiencia en aplicaciones y APIs REST en C#.">
+    <meta property="og:url" content="https://maek0s.github.io/Portfolio/">
+    <meta property="og:image" content="https://maek0s.github.io/Portfolio/src/imgs/logoPortfolio.png">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary">
+
     <link rel="icon" href="src/imgs/logoPage.svg" type="image/svg+xml">
-    <!-- Bootstrap -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <!-- Devicon -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <link rel="stylesheet" href="styles/index.css"/>
-    <title>Portfolio - Marcos Zahonero</title>
+
+    <!-- Aplica el tema guardado antes de pintar, para evitar el parpadeo -->
+    <script>
+        (() => {
+            const saved = localStorage.getItem("theme")
+            const theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+            document.documentElement.dataset.theme = theme
+            document.documentElement.classList.add("js")
+        })()
+    </script>
+
+    <!-- Tipografías: Inter (texto) y JetBrains Mono (detalles de código) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Devicon: logos de tecnologías (versión fijada) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+    <link rel="stylesheet" href="styles/index.css">
 </head>
 <body>
-    <div class="lateralMenu">
-        <ul>
-            <li><a href="#sobremi" class="scroll-link">Sobre mi</a></li>
-            <li><a href="#titulos" class="scroll-link">Titulos</a></li>
-            <li><a href="#habilidades" class="scroll-link">Habilidades</a></li>
-            <li><a href="#experiencia" class="scroll-link">Experiencia</a></li>
-            <li><a href="#proyectos" class="scroll-link">Proyectos</a></li>
-        </ul>
+    <!-- Sprite de iconos SVG (trazo, estilo Lucide) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.500 3c-1.76 0-3 .5-4.500 2-1.500-1.500-2.740-2-4.500-2A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4.050 3 5.500l7 7Z"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+        <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+        <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+        <symbol id="i-grad" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#inicio" aria-label="Marcos Zahonero, ir al inicio">
+                <span class="brand-mark" aria-hidden="true">MZ</span>
+                <span class="brand-name">Marcos Zahonero</span>
+            </a>
+
+            <nav id="site-nav" class="site-nav" aria-label="Principal">
+                <ul>
+                    <li><a href="#stack">Stack</a></li>
+                    <li><a href="#experiencia">Experiencia</a></li>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#formacion">Formación</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="icon-btn theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false">
+                    <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+                    <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                </button>
+                <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+                    <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+                    <svg class="icon icon-close" aria-hidden="true"><use href="#i-x"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ============================ Inicio ============================ -->
+        <section id="inicio" class="hero" aria-labelledby="hero-title">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">
+                        <span class="dot" aria-hidden="true"></span>
+                        Desarrollador en Laberit Sistemas
+                    </p>
+                    <h1 id="hero-title">
+                        Marcos Zahonero
+                        <span class="hero-role">Desarrollador <span class="accent">Kotlin</span> y <span class="accent">Jetpack Compose</span></span>
+                    </h1>
+                    <p class="lead">
+                        Construyo aplicaciones Android con Kotlin y Jetpack Compose, y he desarrollado
+                        aplicaciones y APIs REST en C#. Titulado en
+                        <abbr title="Desarrollo de Aplicaciones Multiplataforma">DAM</abbr> con matrícula de honor,
+                        con <span id="years">21</span> años y muchas ganas de seguir aprendiendo.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#proyectos" class="btn btn-primary">
+                            Ver proyectos
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                        </a>
+                        <a href="#contacto" class="btn btn-ghost">Contactar</a>
+                        <!-- TODO: descarga del CV cuando exista el PDF:
+                        <a href="src/docs/CV-Marcos-Zahonero.pdf" class="btn btn-ghost" download>Descargar CV</a> -->
+                    </div>
+
+                    <ul class="social" aria-label="Redes">
+                        <li>
+                            <a class="icon-btn" href="https://github.com/Maek0s/" target="_blank" rel="noopener noreferrer" aria-label="GitHub (se abre en una pestaña nueva)">
+                                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="icon-btn" href="https://www.linkedin.com/in/marcos-zahonero-martinez" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (se abre en una pestaña nueva)">
+                                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <button class="icon-btn copy-email" type="button" aria-label="Copiar correo electrónico">
+                                <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tarjeta tipo editor con un resumen en Kotlin -->
+                <figure class="code-card" aria-label="Resumen del perfil escrito como una clase de Kotlin">
+                    <div class="code-card-bar" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                        <p>Developer.kt</p>
+                    </div>
+<pre class="code" aria-hidden="true"><code><span class="t-kw">data class</span> <span class="t-type">Developer</span>(
+    <span class="t-kw">val</span> name: <span class="t-type">String</span> = <span class="t-str">"Marcos Zahonero"</span>,
+    <span class="t-kw">val</span> focus: <span class="t-type">List</span>&lt;<span class="t-type">String</span>&gt; = <span class="t-fn">listOf</span>(
+        <span class="t-str">"Kotlin"</span>, <span class="t-str">"Jetpack Compose"</span>
+    ),
+    <span class="t-kw">val</span> alsoBuilds: <span class="t-type">List</span>&lt;<span class="t-type">String</span>&gt; = <span class="t-fn">listOf</span>(
+        <span class="t-str">"Apps en C#"</span>, <span class="t-str">"APIs REST"</span>
+    ),
+    <span class="t-kw">val</span> education: <span class="t-type">String</span> = <span class="t-str">"DAM · Matrícula de honor"</span>,
+)</code></pre>
+                </figure>
+            </div>
+
+            <div class="container">
+                <ul class="facts" aria-label="Datos destacados">
+                    <li><strong>9,6</strong><span>Nota media en DAM</span></li>
+                    <li><strong><abbr title="Matrícula de honor">MH</abbr></strong><span>Matrícula de honor en DAM</span></li>
+                    <li><strong>2025</strong><span>Desarrollador en Laberit</span></li>
+                    <li><strong>5</strong><span>Proyectos personales</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============================ Stack ============================ -->
+        <section id="stack" class="section" aria-labelledby="stack-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="kicker">01 · Stack</p>
+                    <h2 id="stack-title">Tecnologías con las que trabajo</h2>
+                    <p class="section-intro">Mi foco está en el desarrollo móvil con Kotlin. También me muevo con soltura en el ecosistema .NET y en la web.</p>
+                </header>
+
+                <div class="stack-grid">
+                    <article class="stack-card stack-card--featured reveal">
+                        <h3>Especialidad</h3>
+                        <ul class="tech-list">
+                            <li><i class="devicon-kotlin-plain colored" aria-hidden="true"></i>Kotlin</li>
+                            <li><i class="devicon-jetpackcompose-plain colored" aria-hidden="true"></i>Jetpack Compose</li>
+                            <li><i class="devicon-android-plain colored" aria-hidden="true"></i>Android</li>
+                        </ul>
+                    </article>
+
+                    <article class="stack-card reveal">
+                        <h3>Backend y APIs</h3>
+                        <ul class="tech-list">
+                            <li><i class="devicon-csharp-plain colored" aria-hidden="true"></i>C#</li>
+                            <li><i class="devicon-dotnetcore-plain colored" aria-hidden="true"></i>.NET · APIs REST</li>
+                            <li><i class="devicon-java-plain colored" aria-hidden="true"></i>Java</li>
+                            <li><i class="devicon-azuresqldatabase-plain colored" aria-hidden="true"></i>SQL</li>
+                        </ul>
+                    </article>
+
+                    <article class="stack-card reveal">
+                        <h3>Web</h3>
+                        <ul class="tech-list">
+                            <li><i class="devicon-react-original colored" aria-hidden="true"></i>React</li>
+                            <li><i class="devicon-javascript-plain colored" aria-hidden="true"></i>JavaScript</li>
+                            <li><i class="devicon-html5-plain colored" aria-hidden="true"></i>HTML</li>
+                            <li><i class="devicon-css3-plain colored" aria-hidden="true"></i>CSS</li>
+                        </ul>
+                    </article>
+
+                    <article class="stack-card reveal">
+                        <h3>Herramientas</h3>
+                        <ul class="tech-list">
+                            <li><i class="devicon-git-plain colored" aria-hidden="true"></i>Git</li>
+                            <li><i class="devicon-gitlab-plain colored" aria-hidden="true"></i>GitLab</li>
+                            <li><i class="devicon-godot-plain colored" aria-hidden="true"></i>Godot</li>
+                            <li><i class="devicon-notion-plain" aria-hidden="true"></i>Notion</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================ Experiencia ============================ -->
+        <section id="experiencia" class="section section--alt" aria-labelledby="experiencia-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="kicker">02 · Experiencia</p>
+                    <h2 id="experiencia-title">Dónde he trabajado</h2>
+                </header>
+
+                <ol class="timeline">
+                    <li class="timeline-item reveal">
+                        <div class="timeline-logo">
+                            <img src="src/imgs/logoLaberit.jpg" alt="" width="56" height="56" loading="lazy">
+                        </div>
+                        <div class="timeline-body">
+                            <div class="timeline-head">
+                                <h3>Laberit Sistemas S.L.</h3>
+                            </div>
+                            <ol class="roles">
+                                <li>
+                                    <div class="role-head">
+                                        <p class="role-title">Desarrollador de software</p>
+                                        <p class="meta"><time datetime="2025-03">mar. 2025</time> – Actualidad</p>
+                                    </div>
+                                    <ul class="role-tasks">
+                                        <li>App Android en Kotlin y Jetpack Compose, de la interfaz a la lógica.</li>
+                                        <li>Conexión con servicios REST y SOAP, y datos en SQL.</li>
+                                        <li>Trabajo en equipo con Scrum.</li>
+                                    </ul>
+                                    <ul class="tags" aria-label="Tecnologías">
+                                        <li>Kotlin</li><li>Jetpack Compose</li><li>Android Studio</li><li>C#</li><li>APIs REST</li><li>SQL</li><li>GitLab</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </div>
+                    </li>
+
+                    <li class="timeline-item reveal">
+                        <div class="timeline-logo">
+                            <img src="src/imgs/logoAlaquas.jpg" alt="" width="56" height="56" loading="lazy">
+                        </div>
+                        <div class="timeline-body">
+                            <div class="timeline-head">
+                                <h3>Ayuntamiento de Alaquàs</h3>
+                            </div>
+                            <ol class="roles">
+                                <li>
+                                    <div class="role-head">
+                                        <p class="role-title">Técnico de sistemas <span class="chip">Prácticas</span></p>
+                                        <p class="meta"><time datetime="2023-03">mar. 2023</time> – <time datetime="2023-06">jun. 2023</time></p>
+                                    </div>
+                                    <ul class="role-tasks">
+                                        <li>Puesta a punto y mantenimiento de equipos.</li>
+                                        <li>Soporte a usuarios y resolución de incidencias.</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============================ Proyectos ============================ -->
+        <section id="proyectos" class="section" aria-labelledby="proyectos-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="kicker">03 · Proyectos</p>
+                    <h2 id="proyectos-title">Proyectos personales</h2>
+                    <p class="section-intro">Lo que construyo fuera del trabajo para aprender y experimentar.</p>
+                </header>
+
+                <div class="projects-grid">
+                    <article class="project-card project-card--featured reveal">
+                        <div class="project-media">
+                            <img src="src/imgs/logoSaveIdeas.png" alt="" width="256" height="256" loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <div class="project-title">
+                                <h3>SaveIdeas</h3>
+                                <span class="chip chip--accent">Destacado</span>
+                            </div>
+                            <p>Cuaderno creativo para Android y Windows: captura una idea al vuelo, organízala por categorías y retómala cuando quieras. Funciona sin conexión e incluye un widget para Android.</p>
+                            <ul class="tags" aria-label="Tecnologías">
+                                <li>Kotlin</li><li>Compose Multiplatform</li><li>Android</li><li>Windows</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://github.com/Maek0s/SaveIdeas" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                                    Ver código<span class="sr-only"> de SaveIdeas (se abre en una pestaña nueva)</span>
+                                    <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                                </a>
+                                <a href="https://github.com/Maek0s/SaveIdeas/releases/latest" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                                    Descargar<span class="sr-only"> SaveIdeas (se abre en una pestaña nueva)</span>
+                                    <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <div class="project-media">
+                            <img src="src/imgs/logoHabitTracker.png" alt="" loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <div class="project-title">
+                                <h3>HabitTracker</h3>
+                                <span class="chip chip--warn">Beta privada</span>
+                            </div>
+                            <p>App para Android y Windows que reúne hábitos, tareas y calendario. Funciona sin conexión ni registro y, con una cuenta, sincroniza los datos entre dispositivos.</p>
+                            <ul class="tags" aria-label="Tecnologías">
+                                <li>Flutter</li><li>Dart</li><li>Kotlin</li><li>Supabase</li>
+                            </ul>
+                            <!-- El repositorio es privado: si se hace público, sustituir por el enlace "Ver código" -->
+                            <span class="link-arrow link-arrow--off">Código privado</span>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <div class="project-media">
+                            <img src="src/imgs/logoPokeSharp.png" alt="" loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <div class="project-title">
+                                <h3>PokeSharp</h3>
+                                <span class="chip chip--accent">Proyecto de DAM</span>
+                            </div>
+                            <p>Proyecto final del ciclo superior de DAM: un juego inspirado en el mundo Pokémon, con una historia propia.</p>
+                            <ul class="tags" aria-label="Tecnologías">
+                                <li>Godot</li><li>C#</li><li>SQL</li><li>JavaScript</li><li>HTML/CSS</li>
+                            </ul>
+                            <a href="https://github.com/Maek0s/PokeSharp" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                                Ver código<span class="sr-only"> de PokeSharp (se abre en una pestaña nueva)</span>
+                                <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <div class="project-media">
+                            <img src="src/imgs/logoTextCode.png" alt="" loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <h3>Text&amp;Code</h3>
+                            <p>Aplicación web para mejorar la mecanografía, con un modo clásico y otro para programadores que usa fragmentos de código reales.</p>
+                            <ul class="tags" aria-label="Tecnologías">
+                                <li>React</li><li>JavaScript</li><li>HTML/CSS</li>
+                            </ul>
+                            <a href="https://github.com/Maek0s/TextCode" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                                Ver código<span class="sr-only"> de Text&amp;Code (se abre en una pestaña nueva)</span>
+                                <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <div class="project-media">
+                            <img src="src/imgs/logoPage.svg" alt="" width="256" height="256" loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <h3>Portfolio</h3>
+                            <p>Esta web. HTML, CSS y JavaScript sin frameworks, accesible, responsive y con modo claro y oscuro.</p>
+                            <ul class="tags" aria-label="Tecnologías">
+                                <li>HTML</li><li>CSS</li><li>JavaScript</li>
+                            </ul>
+                            <a href="https://github.com/Maek0s/Portfolio" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                                Ver código<span class="sr-only"> del Portfolio (se abre en una pestaña nueva)</span>
+                                <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================ Formación ============================ -->
+        <section id="formacion" class="section section--alt" aria-labelledby="formacion-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="kicker">04 · Formación</p>
+                    <h2 id="formacion-title">Formación académica</h2>
+                </header>
+
+                <ol class="edu-list">
+                    <li class="edu-item reveal">
+                        <svg class="icon edu-icon" aria-hidden="true"><use href="#i-grad"/></svg>
+                        <div>
+                            <h3>Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)</h3>
+                            <p class="meta"><time datetime="2023">2023</time> – <time datetime="2025">2025</time></p>
+                            <div class="edu-badges">
+                                <span class="chip chip--accent">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>
+                                    Matrícula de honor
+                                </span>
+                                <span class="chip">Nota media: 9,6</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="edu-item reveal">
+                        <svg class="icon edu-icon" aria-hidden="true"><use href="#i-grad"/></svg>
+                        <div>
+                            <h3>Técnico en Sistemas Microinformáticos y Redes (SMR)</h3>
+                            <p class="meta"><time datetime="2021">2021</time> – <time datetime="2023">2023</time></p>
+                            <div class="edu-badges">
+                                <span class="chip">Nota media: 9</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="edu-item reveal">
+                        <svg class="icon edu-icon" aria-hidden="true"><use href="#i-grad"/></svg>
+                        <div>
+                            <h3>Educación Secundaria Obligatoria (ESO)</h3>
+                            <p class="meta"><time datetime="2017">2017</time> – <time datetime="2021">2021</time></p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============================ Contacto ============================ -->
+        <section id="contacto" class="section" aria-labelledby="contacto-title">
+            <div class="container">
+                <div class="contact-card reveal">
+                    <p class="kicker">05 · Contacto</p>
+                    <h2 id="contacto-title">¿Hablamos?</h2>
+                    <p class="section-intro">Si tienes una oferta, un proyecto o simplemente quieres comentar algo, escríbeme. Respondo lo antes posible.</p>
+
+                    <div class="contact-actions">
+                        <a href="mailto:marcoszaho@gmail.com" class="btn btn-primary">
+                            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                            Enviar un correo
+                        </a>
+                        <button type="button" class="btn btn-ghost copy-email">
+                            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                            <span class="mono">marcoszaho@gmail.com</span>
+                        </button>
+                    </div>
+
+                    <ul class="contact-links">
+                        <li>
+                            <a href="https://www.linkedin.com/in/marcos-zahonero-martinez" target="_blank" rel="noopener noreferrer">
+                                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/Maek0s/" target="_blank" rel="noopener noreferrer">
+                                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="current-year">2026</span> Marcos Zahonero</p>
+            <p class="mono made-with">Hecho con HTML, CSS, JavaScript y <svg class="icon icon-heart" role="img" aria-label="amor"><use href="#i-heart"/></svg></p>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+        <span class="toast-text"></span>
     </div>
-    <div class="content">
-        <p id="toast">Correo copiado al portapapeles 📋</p>
-        <div id="sobremi">
-            <p id="name">Marcos <span>Zahonero</span></p>
-             
-            <p id="description">Soy un desarrollador backend de <span id="years">19</span> años, me he formado en el ciclo superior de <abbr accesskey="Desarrollo de Aplicaciones Multiplataforma">DAM</abbr>, especializado en Java, me motiva aprender continuamente con el objetivo de crear soluciones tecnologías de alta calidad.</p>
 
-            <div class="social-icons">
-                <a href="https://github.com/Maek0s/" target="_blank">
-                    <div class="icon-circle github">
-                        <i class="bi bi-github"></i>
-                    </div>
-                </a>
-                <a href="https://www.linkedin.com/in/marcos-zahonero-martinez" target="_blank">
-                    <div class="icon-circle linkedin">
-                        <i class="bi bi-linkedin"></i>
-                    </div>
-                </a>
-                <div class="icon-circle mail">
-                    <i class="bi bi-envelope"></i>
-                </div>
-            </div>
-        </div>
-        <hr>
-        <div id="titulos">
-            <h1>Titulos</h1>
-
-            <div class="title">
-                <div class="title-header">
-                    <span class="title-name">(DAM) Desarrollo de Aplicaciones Multiplataforma</span>
-                    <span class="date">2023 - 2025</span>
-                </div>
-                <div class="title-footer">
-                    <span class="badge">Matrícula de honor</span>
-                    <span class="grade">Nota: 9,6</span>
-                </div>
-            </div>
-
-            <div class="title">
-                <div class="title-header">
-                    <span class="title-name">(SMR) Sistemas Microinformáticos y Redes</span>
-                    <span class="date">2021 - 2023</span>
-                </div>
-                <div class="title-footer">
-                    <span class="grade">Nota: 9</span>
-                </div>
-            </div>
-
-            <div class="title">
-                <div class="title-header no-note">
-                    <span class="title-name">(ESO) Educación Secundaria Obligatoria</span>
-                    <span class="date">2017 - 2021</span>
-                </div>
-            </div>
-
-        </div>
-        <hr>
-        <div id="habilidades">
-            <h1>Habilidades</h1>
-
-            <div>
-                <h2>Tecnicas</h2>
-
-                <!-- Íconos de: https://devicon.dev/ -->
-                <span class="prog-icons">
-                    <i class="devicon-java-plain"></i>
-                    <i class="devicon-kotlin-plain"></i>
-                    <i class="devicon-react-original"></i>
-                    <i class="devicon-csharp-plain"></i>
-                    <i class="devicon-azuresqldatabase-plain"></i>
-                    <i class="devicon-javascript-plain"></i>
-                    <i class="devicon-css3-plain"></i>
-                    <i class="devicon-html5-plain"></i>
-                    <i class="devicon-git-plain"></i>
-                </span>
-            </div>
-            <br><br><br>
-        </div>
-        <hr>
-        <div id="experiencia">
-            <h1>Experiencia</h1>
-
-            <div class="experience">
-                <div class="experience-logo">
-                    <img src="src/imgs/logoLaberit.jpg" alt="Logo Laberit">
-                </div>
-                <div class="experience-details">
-                    <div class="experience-header">
-                        <span class="experience-name">Laberit Sistemas S.L.</span>
-                        <span class="date">Septiembre 2025 - Actualidad</span>
-                    </div>
-                    <div class="experience-footer">
-                        <span class="grade">Desarrollador backend</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="experience">
-                <div class="experience-logo">
-                    <img src="src/imgs/logoLaberit.jpg" alt="Logo Laberit">
-                </div>
-                <div class="experience-details">
-                    <div class="experience-header">
-                        <span class="experience-name">Laberit Sistemas S.L.</span>
-                        <span class="date">Marzo 2025 - Junio 2025</span>
-                    </div>
-                    <div class="experience-footer">
-                        <span class="grade">(Prácticas) Desarrollador backend</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="experience">
-                <div class="experience-logo">
-                    <img src="src/imgs/logoAlaquas.jpg" alt="Logo Laberit">
-                </div>
-                <div class="experience-details">
-                    <div class="experience-header">
-                        <span class="experience-name">Ayuntamiento Alacuás</span>
-                        <span class="date">Marzo 2023 - Junio 2023</span>
-                    </div>
-                    <div class="experience-footer">
-                        <span class="grade">(Prácticas) Técnico en Sistemas Microinformáticos y Redes</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <hr>
-        <div id="proyectos">
-            <h1>Proyectos</h1>
-
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="src/imgs/logoPokeSharp.png" alt="Proyecto PokeSharp">
-                    </div>
-                    <div class="project-info">
-                        <div class="project-header">
-                            <h2>PokeSharp</h2>
-                        </div>
-                        <p>Un juego inspirado en el mundo Pokémon, con una historia única y una experiencia divertida.</p>
-                        <div class="project-footer">
-                            <div class="tech-icons">
-                                <i class="devicon-godot-plain"></i>
-                                <i class="devicon-csharp-plain"></i>
-                                <i class="devicon-azuresqldatabase-plain"></i>
-                                <i class="devicon-git-plain"></i>
-                                <i class="devicon-javascript-plain"></i>
-                                <i class="devicon-css3-plain"></i>
-                                <i class="devicon-html5-plain"></i>
-                            </div>
-                            <a href="https://github.com/Maek0s/PokeSharp" target="_blank" class="project-link">Ver proyecto</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="src/imgs/logoTextCode.png" alt="Proyecto Text&Code">
-                    </div>
-                    <div class="project-info">
-                        <div class="project-header">
-                            <h2>Text&Code</h2>
-                        </div>
-                        <p>Es una aplicación web diseñada para ayudarte a mejorar tu mecanografía, tanto en modo clásico como en un modo especial para programadores, con fragmentos de código reales.</p>
-                        <div class="project-footer">
-                            <div class="tech-icons">
-                                <i class="devicon-react-original"></i>
-                                <i class="devicon-javascript-plain"></i>
-                                <i class="devicon-css3-plain"></i>
-                                <i class="devicon-html5-plain"></i>
-                                <i class="devicon-git-plain"></i>
-                            </div>
-                            <a href="https://github.com/Maek0s/TextCode" target="_blank" class="project-link">Ver proyecto</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="src/imgs/logoPortfolio.png" alt="Proyecto Potfolio">
-                    </div>
-                    <div class="project-info">
-                        <div class="project-header">
-                            <h2>Portfolio</h2>
-                        </div>
-                        <p>Esta web te permite ver mi trayectoría como desarrollador backend, mi experiencia, mis conocimientos y todos mis proyectos personales.</p>
-                        <div class="project-footer">
-                            <div class="tech-icons">
-                                <i class="devicon-javascript-plain"></i>
-                                <i class="devicon-css3-plain"></i>
-                                <i class="devicon-html5-plain"></i>
-                                <i class="devicon-git-plain"></i>
-                            </div>
-                            <a href="https://github.com/Maek0s/portfolio" target="_blank" class="project-link">Ver proyecto</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="src/imgs/logoClimaInfo.png" alt="Proyecto ClimaInfo">
-                    </div>
-                    <div class="project-info">
-                        <div class="project-header">
-                            <h2>ClimaInfo</h2>
-                            <span class="badge">En proceso 🔨</span>
-                        </div>
-                        <p>Es una aplicación multiplataforma para consultar el tiempo actual, pronóstico de 7 días y más.</p>
-                        <div class="project-footer">
-                            <div class="tech-icons">
-                                <i class="devicon-godot-plain"></i>
-                                <i class="devicon-csharp-plain"></i>
-                                <i class="devicon-azuresqldatabase-plain"></i>
-                                <i class="devicon-javascript-plain"></i>
-                                <i class="devicon-css3-plain"></i>
-                                <i class="devicon-html5-plain"></i>
-                                <i class="devicon-git-plain"></i>
-                            </div>
-                            <a href="https://github.com/Maek0s/ClimaInfo" target="_blank" class="project-link">Ver proyecto</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <hr>
-    </div>
-    <script src="js/index.js"></script>
+    <script src="js/index.js" defer></script>
 </body>
 </html>

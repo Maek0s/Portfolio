@@ -1,55 +1,202 @@
+const BIRTH_DATE = new Date(2005, 11, 1) // 1 de diciembre de 2005 (los meses empiezan en 0)
+const EMAIL = "marcoszaho@gmail.com"
+
 document.addEventListener("DOMContentLoaded", () => {
-
-    /* Calculate years */
-
-    const years = getYears()
-
-    if (years < 19 || years > 70) {
-        console.error("Error, edad sobrepasando lo esperado.")
-    } else if (years > 24) {
-        console.error("Posible error o todavía no he cambiado esto de aquí.")
-        document.getElementById("years").textContent = getYears()
-    } else {
-        document.getElementById("years").textContent = getYears()
-    }
-
-    /* Scroll to sections */
-
-    document.querySelectorAll('.scroll-link').forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault()
-            const target = document.querySelector(this.getAttribute('href'));
-            target.scrollIntoView({ behavior: 'smooth' });
-        });
-    });
-
-    /* Contact */
-
-    const mailBtn = document.querySelector(".icon-circle.mail")
-    const toast = document.getElementById("toast")
-    const email = "marcoszaho@gmail.com"
-
-    if (mailBtn && toast) {
-        mailBtn.addEventListener("click", () => {
-            navigator.clipboard.writeText(email).then(() => {
-                toast.classList.add("show");
-                setTimeout(() => {
-                    toast.classList.remove("show");
-                }, 2500);
-            }).catch(error => {
-                console.error("Error copiando el correo:", error);
-            });
-        });
-    } else {
-        console.error("No se encontró el botón de mail o el toast en el DOM");
-    }
+    setAge()
+    setCurrentYear()
+    setupThemeToggle()
+    setupHeaderShadow()
+    setupMobileNav()
+    setupActiveSection()
+    setupReveal()
+    setupCopyEmail()
 })
 
-function getYears() {
-    const actualDate = new Date()
-    const birthDate = new Date('2005-12-01')
+/* ---------- Datos dinámicos ---------- */
 
-    const years = parseInt((actualDate - birthDate) / (1000*60*60*24*365))
+// Años cumplidos, teniendo en cuenta si ya ha pasado el cumpleaños este año
+function getAge(birthDate, today = new Date()) {
+    let age = today.getFullYear() - birthDate.getFullYear()
+    const birthdayPassed =
+        today.getMonth() > birthDate.getMonth() ||
+        (today.getMonth() === birthDate.getMonth() && today.getDate() >= birthDate.getDate())
+    if (!birthdayPassed) age--
+    return age
+}
 
-    return years
+function setAge() {
+    const el = document.getElementById("years")
+    if (el) el.textContent = getAge(BIRTH_DATE)
+}
+
+function setCurrentYear() {
+    const el = document.getElementById("current-year")
+    if (el) el.textContent = new Date().getFullYear()
+}
+
+/* ---------- Tema claro / oscuro ---------- */
+
+function setupThemeToggle() {
+    const root = document.documentElement
+    const button = document.querySelector(".theme-toggle")
+    const media = matchMedia("(prefers-color-scheme: dark)")
+    if (!button) return
+
+    const apply = (theme) => {
+        root.dataset.theme = theme
+        const isDark = theme === "dark"
+        button.setAttribute("aria-pressed", String(isDark))
+        button.setAttribute("aria-label", isDark ? "Activar modo claro" : "Activar modo oscuro")
+        document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
+            meta.setAttribute("content", isDark ? "#09090b" : "#fafafa")
+        })
+    }
+
+    apply(root.dataset.theme || (media.matches ? "dark" : "light"))
+
+    button.addEventListener("click", () => {
+        const next = root.dataset.theme === "dark" ? "light" : "dark"
+        localStorage.setItem("theme", next)
+        apply(next)
+    })
+
+    // Si el usuario no ha elegido tema, seguir los cambios del sistema
+    media.addEventListener("change", (e) => {
+        if (!localStorage.getItem("theme")) apply(e.matches ? "dark" : "light")
+    })
+}
+
+/* ---------- Cabecera y navegación ---------- */
+
+function setupHeaderShadow() {
+    const header = document.querySelector(".site-header")
+    if (!header) return
+    const update = () => header.classList.toggle("scrolled", window.scrollY > 8)
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+}
+
+function setupMobileNav() {
+    const toggle = document.querySelector(".nav-toggle")
+    const nav = document.getElementById("site-nav")
+    if (!toggle || !nav) return
+
+    const setOpen = (open) => {
+        nav.classList.toggle("open", open)
+        toggle.setAttribute("aria-expanded", String(open))
+        toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú")
+    }
+
+    toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")))
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setOpen(false)))
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && nav.classList.contains("open")) {
+            setOpen(false)
+            toggle.focus()
+        }
+    })
+
+    // Cerrar al pulsar fuera del menú
+    document.addEventListener("click", (e) => {
+        if (nav.classList.contains("open") && !nav.contains(e.target) && !toggle.contains(e.target)) {
+            setOpen(false)
+        }
+    })
+}
+
+// Resalta en el menú la sección que cruza el centro de la pantalla
+function setupActiveSection() {
+    const links = [...document.querySelectorAll(".site-nav a")]
+    const sections = links
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean)
+    if (!("IntersectionObserver" in window) || sections.length === 0) return
+
+    const setActive = (id) => {
+        links.forEach(link => {
+            const active = link.getAttribute("href") === `#${id}`
+            link.classList.toggle("active", active)
+            if (active) link.setAttribute("aria-current", "true")
+            else link.removeAttribute("aria-current")
+        })
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) setActive(entry.target.id)
+        })
+    }, { rootMargin: "-45% 0px -50% 0px" })
+
+    sections.forEach(section => observer.observe(section))
+
+    // Al llegar al final, la última sección (Contacto) no alcanza el centro: forzarla
+    const lastId = sections[sections.length - 1].id
+    window.addEventListener("scroll", () => {
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+        if (atBottom) setActive(lastId)
+    }, { passive: true })
+
+    // En el hero no se resalta ninguna sección
+    const hero = document.getElementById("inicio")
+    if (hero) {
+        new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) setActive(null)
+        }, { rootMargin: "-45% 0px -50% 0px" }).observe(hero)
+    }
+}
+
+/* ---------- Animación de entrada ---------- */
+
+function setupReveal() {
+    const items = document.querySelectorAll(".reveal")
+    if (!("IntersectionObserver" in window)) {
+        items.forEach(el => el.classList.add("visible"))
+        return
+    }
+
+    // Escalonado ligero entre elementos hermanos (40 ms)
+    items.forEach(el => {
+        const siblings = [...el.parentElement.children].filter(c => c.classList.contains("reveal"))
+        el.style.setProperty("--delay", `${Math.min(siblings.indexOf(el), 5) * 40}ms`)
+    })
+
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible")
+                obs.unobserve(entry.target)
+            }
+        })
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" })
+
+    items.forEach(el => observer.observe(el))
+}
+
+/* ---------- Copiar correo ---------- */
+
+function setupCopyEmail() {
+    const toast = document.getElementById("toast")
+    const toastText = toast?.querySelector(".toast-text")
+    let hideTimer
+
+    const showToast = (message) => {
+        if (!toast) return
+        toastText.textContent = message
+        toast.classList.add("show")
+        clearTimeout(hideTimer)
+        hideTimer = setTimeout(() => toast.classList.remove("show"), 3000)
+    }
+
+    document.querySelectorAll(".copy-email").forEach(button => {
+        button.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(EMAIL)
+                showToast("Correo copiado al portapapeles")
+            } catch {
+                // Sin acceso al portapapeles: abrir el cliente de correo
+                window.location.href = `mailto:${EMAIL}`
+            }
+        })
+    })
 }
