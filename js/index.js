@@ -1,8 +1,11 @@
 const BIRTH_DATE = new Date(2005, 11, 1) // 1 de diciembre de 2005 (los meses empiezan en 0)
+const LABERIT_START = new Date(2025, 2, 1) // marzo de 2025
+const LABERIT_BREAK_MONTHS = 2 // julio y agosto de 2025, entre las prácticas y el contrato
 const EMAIL = "marcoszaho@gmail.com"
 
 document.addEventListener("DOMContentLoaded", () => {
     setAge()
+    setTenure()
     setCurrentYear()
     setupThemeToggle()
     setupHeaderShadow()
@@ -13,6 +16,23 @@ document.addEventListener("DOMContentLoaded", () => {
 })
 
 /* ---------- Datos dinámicos ---------- */
+
+// Tiempo en Laberit en meses completos, escrito como "1 año y 9 meses"
+function setTenure(today = new Date()) {
+    const element = document.getElementById("tenure")
+    const months =
+        (today.getFullYear() - LABERIT_START.getFullYear()) * 12 +
+        today.getMonth() - LABERIT_START.getMonth() -
+        LABERIT_BREAK_MONTHS
+    if (!element || months < 1) return
+
+    const years = Math.floor(months / 12)
+    const rest = months % 12
+    const parts = []
+    if (years) parts.push(years === 1 ? "1 año" : `${years} años`)
+    if (rest) parts.push(rest === 1 ? "1 mes" : `${rest} meses`)
+    element.textContent = `· ${parts.join(" y ")}`
+}
 
 // Años cumplidos, teniendo en cuenta si ya ha pasado el cumpleaños este año
 function getAge(birthDate, today = new Date()) {

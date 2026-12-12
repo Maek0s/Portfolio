@@ -446,17 +446,10 @@ abbr[title] {
 }
 
 .brand-mark {
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: var(--radius-sm);
-    background: var(--text);
-    color: var(--bg);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    letter-spacing: 0;
+    width: auto;
+    height: 1.5rem;
+    aspect-ratio: 908 / 412;
+    color: var(--text);
 }
 
 .site-nav {
@@ -702,6 +695,14 @@ abbr[title] {
     font-size: var(--text-xl);
     font-weight: 700;
     letter-spacing: -0.02em;
+}
+
+.facts small {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0;
+    white-space: nowrap;
 }
 
 .facts span {
@@ -1267,7 +1268,7 @@ abbr[title] {
     }
 
     .facts {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, auto);
     }
 
     .stack-grid {
