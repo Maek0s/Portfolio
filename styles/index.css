@@ -711,6 +711,22 @@ abbr[title] {
 }
 
 /* ==========================================================================
+   Cambio de tema
+   ========================================================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+    transition: none !important;
+}
+
+/* ==========================================================================
    Secciones
    ========================================================================== */
 

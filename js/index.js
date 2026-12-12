@@ -56,6 +56,35 @@ function setCurrentYear() {
 
 /* ---------- Tema claro / oscuro ---------- */
 
+// El tema nuevo se extiende en un círculo desde el botón (View Transitions API).
+// Sin soporte del navegador, o con menos movimiento activado, cambia al instante.
+function revealTheme(button, update) {
+    const root = document.documentElement
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        update()
+        return
+    }
+
+    const { left, top, width, height } = button.getBoundingClientRect()
+    const x = left + width / 2
+    const y = top + height / 2
+    // Distancia hasta la esquina más lejana, para cubrir toda la pantalla
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+
+    // Sin transiciones de color mientras tanto, para que la captura ya tenga el tema final
+    root.classList.add("theme-switching")
+    const transition = document.startViewTransition(update)
+
+    transition.ready.then(() => {
+        root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            { duration: 600, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" }
+        )
+    }).catch(() => {}) // si el navegador descarta la animación, el tema cambia igualmente
+
+    transition.finished.finally(() => root.classList.remove("theme-switching"))
+}
+
 function setupThemeToggle() {
     const root = document.documentElement
     const button = document.querySelector(".theme-toggle")
@@ -77,7 +106,7 @@ function setupThemeToggle() {
     button.addEventListener("click", () => {
         const next = root.dataset.theme === "dark" ? "light" : "dark"
         localStorage.setItem("theme", next)
-        apply(next)
+        revealTheme(button, () => apply(next))
     })
 
     // Si el usuario no ha elegido tema, seguir los cambios del sistema
